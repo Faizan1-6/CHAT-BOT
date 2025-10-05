@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chat-Bot</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col w-96 h-[450px]">
+    
+    <div class="px-4 py-3 bg-purple-600 text-white flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M12 7v4m0 0v6m0-6h6M6 11h.01M6 7h.01M6 15h.01" />
+        </svg>
+      </div>
+      <div class="flex-1">
+        <div class="text-sm font-medium">LeadBot</div>
+        <div class="text-xs text-white/80 flex items-center gap-2">
+          <span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span>
+          Online Now
+        </div>
+      </div>
+      <div class="text-white/90 text-lg">⋯</div>
+    </div>
+
+    <div id="messages"
+         class="px-4 py-4 overflow-y-auto bg-white/70 flex-1 space-y-2"></div>
+
+    <div id="typing" class="hidden text-sm text-gray-500 px-4 pb-2">Typing...</div>
+
+    <div class="px-4 py-4 border-t bg-white flex items-center gap-3">
+      <input id="input" type="text" onkeydown="ReplyLeadBot()"
+             placeholder="Reply to LeadBot..."
+             class="flex-1 rounded-full border border-gray-200 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-purple-300" />
+      <button id="sendBtn"
+              class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-full text-sm"
+              onclick="ReplyLeadBot()">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
